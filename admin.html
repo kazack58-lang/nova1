@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админка</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo">Мой сайт</a>
+  <nav><a href="index.html">Каталог</a><a href="admin.html">Админка</a></nav>
+</header>
+<main>
+  <div id="gate">
+    <h1>Вход для админа</h1>
+    <form class="form" id="gateForm">
+      <label>Пароль <input type="password" id="pwd" required></label>
+      <button class="btn" type="submit">Войти</button>
+      <p class="err" id="gateErr"></p>
+    </form>
+  </div>
+
+  <div id="editor" hidden>
+    <h1>Админка</h1>
+    <div class="toolbar">
+      <button class="btn" id="newBtn">+ Добавить товар</button>
+      <button class="btn gray" id="saveBtn">Скачать data.json</button>
+      <button class="btn gray" id="copyBtn">Скопировать JSON</button>
+      <a class="btn gray" id="ghEdit" target="_blank" rel="noopener">Открыть data.json на GitHub</a>
+    </div>
+
+    <table>
+      <thead><tr><th>Название</th><th>Раздел</th><th>Цена</th><th>Действия</th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+
+    <p class="hint">После скачивания файла: на GitHub откройте <b>data.json</b> → кнопка-карандаш «Edit» →
+    вставьте содержимое (Ctrl+A, затем Ctrl+V) → «Commit changes». Сайт обновится примерно через минуту.</p>
+
+    <div id="formBox" hidden>
+      <h2 id="formTitle">Новый товар</h2>
+      <form class="form" id="form">
+        <label>Название <input id="f_title" required></label>
+        <label>Раздел <select id="f_section"></select></label>
+        <label>Цена, ₽ <input id="f_price" type="number" step="0.01" min="0" required></label>
+        <label>Ссылка на картинку <input id="f_image" placeholder="https://... (можно оставить пустым)"></label>
+        <label>Описание <textarea id="f_desc" rows="6"></textarea></label>
+        <button class="btn" type="submit">Сохранить</button>
+        <button class="btn gray" type="button" id="cancelBtn">Отмена</button>
+      </form>
+    </div>
+
+    <textarea id="copyArea" hidden></textarea>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
